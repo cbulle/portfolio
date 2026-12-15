@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio — {{ profil.nom }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="topbar">
+    <button data-jump="0">Couverture</button>
+    <button data-jump="1">Sommaire</button>
+    <button data-jump="2">CV (Compétences)</button>
+    <button data-jump="2">CV (Expériences)</button>
+    <button data-jump="3">Projets</button>
+  </nav>
+
+  <div class="stage"><div class="scaler"><div class="book" id="book">
+    <!-- Page 0 : Couverture -->
+    <section class="page-slot cover-page">
+      <div class="frame"></div>
+      <div class="orn">✦ ✦ ✦</div>
+      <h1>PORTFOLIO</h1>
+      <div class="name">{{ profil.nom }}</div>
+      <div class="role">{{ profil.metier }}</div>
+      {% if profil.cap %}<div class="cap">{{ profil.cap }}</div>{% endif %}
+      <p class="tag">{{ profil.accroche }}</p>
+      <div class="year">{{ profil.annee }}</div>
+    </section>
+
+    <!-- Page 1 : Garde -->
+    <section class="page-slot plain">
+      <div class="big">{{ profil.nom }}</div>
+      <small>{{ profil.metier }}</small>
+      <div class="orn">❦</div>
+      <p>{{ profil.accroche }}</p>
+    </section>
+
+    <!-- Page 2 : Sommaire -->
+    <section class="page-slot page toc">
+      <div class="kicker">Portfolio · {{ profil.nom }}</div>
+      <h2>Sommaire</h2>
+      <ul>
+        <li data-goto="3">CV — Compétences &amp; Diplômes</li>
+        <li data-goto="4">CV — Expériences professionnelles</li>
+        <li class="section">Projets</li>
+        {% for p in projets %}
+          <li class="sub" data-goto="{{ 4 + loop.index }}">{{ "%02d"|format(loop.index) }} · {{ p.titre }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- Page 3 : CV 1 (Compétences, Langues, Diplômes) -->
+    <section class="page-slot cv">
+      <aside>
+        <div class="photo">{{ profil.nom[:2]|upper }}</div>
+        <h4>Contact</h4>
+        <p>{{ profil.email }}</p><p>{{ profil.telephone }}</p><p>{{ profil.ville }}</p>
+        <h4>Langues</h4>
+        {% for l in cv.langues %}<p>{{ l }}</p>{% endfor %}
+        <h4>Atouts</h4>
+        <p>{{ cv.interets|join(' · ') }}</p>
+      </aside>
+      <main>
+        <h2>{{ profil.nom }}</h2>
+        <div class="role">{{ profil.metier }}</div>
+        <h3>Compétences &amp; Technologies</h3>
+        {% for cat, items in cv.competences.items() %}
+          <div class="skill-g"><b>{{ cat }}</b>
+            <div class="chips">{% for t in items %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+          </div>
+        {% endfor %}
+        <h3>Diplômes &amp; VAE</h3>
+        {% for f in cv.formations %}
+          <div class="edu-card"><b>{{ f.diplome }}</b> <span>({{ f.periode }})</span><br><small>{{ f.ecole }}</small></div>
+        {% endfor %}
+      </main>
+    </section>
+
+    <!-- Page 4 : CV 2 (Expériences) -->
+    <section class="page-slot page cv-exp">
+      <div class="kicker">Curriculum Vitae · Page 2</div>
+      <h2>Expériences professionnelles</h2>
+      <div class="timeline">
+        {% for e in cv.experiences %}
+          <div class="exp-card">
+            <div class="top"><b>{{ e.poste }}</b><span>{{ e.periode }}</span></div>
+            <div class="sub">{{ e.entreprise }} — {{ e.lieu }}</div>
+            <p>{{ e.details }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Pages 5+ : Projets -->
+    {% for p in projets %}
+    <section class="page-slot page project">
+      <div class="kicker">Projet {{ "%02d"|format(loop.index) }}</div>
+      <h2>{{ p.titre }}</h2>
+      {% if p.image %}<img class="shot-img" src="{{ p.image }}" alt="{{ p.titre }}">{% endif %}
+      <p class="resume">{{ p.resume }}</p>
+      {% if p.html_custom %}{{ p.html_custom|safe }}{% endif %}
+      <div class="chips">{% for t in p.technos %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+      <div class="links">
+        <a class="btn" href="{{ p.lien }}" target="_blank">Voir le projet ↗</a>
+        {% if p.code %}<a class="btn ghost" href="{{ p.code }}" target="_blank">Code source</a>{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <!-- Dos -->
+    <section class="page-slot backcover">
+      <h3>Merci de votre lecture</h3>
+      <p>{{ profil.nom }} · {{ profil.email }}</p>
+    </section>
+  </div></div></div>
+
+  <div class="controls">
+    <button id="prev">‹</button>
+    <span id="ind">Couverture</span>
+    <button id="next">›</button>
+  </div>
+  <script src="{{ url_for('static', filename='book.js') }}"></script>
+</body>
+</html>

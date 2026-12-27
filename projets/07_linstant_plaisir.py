@@ -7,3 +7,4 @@ resume = (
     "avec présentation claire de l'offre et parcours visiteur soigné."
 )
 technos = ["WordPress", "WooCommerce"]
+axe = ["dev"]  # miage · bio · dev

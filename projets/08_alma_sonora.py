@@ -7,3 +7,4 @@ resume = (
     "pour Alma Sonora, afin de structurer les opérations et faciliter le suivi au quotidien."
 )
 technos = ["Odoo", "ERP", "E-commerce"]
+axe = ["miage"]  # miage · bio · dev

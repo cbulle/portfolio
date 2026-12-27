@@ -7,3 +7,4 @@ resume = (
     "bord administrateur, prochaines séances et ressources pédagogiques en français et en anglais."
 )
 technos = ["React", "Firebase"]
+axe = ["miage"]  # miage · bio · dev

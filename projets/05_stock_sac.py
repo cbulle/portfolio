@@ -7,3 +7,4 @@ resume = (
     "dates de péremption, emplacements et besoins de réapprovisionnement."
 )
 technos = ["JavaScript", "Firebase"]
+axe = ["miage"]  # miage · bio · dev

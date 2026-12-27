@@ -2,122 +2,187 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Portfolio — {{ profil.nom }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profil.nom }} — Portfolio</title>
+  <meta name="description" content="Portfolio de {{ profil.nom }}, {{ profil.titre|lower }}.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <nav class="topbar">
-    <button data-jump="0">Couverture</button>
-    <button data-jump="1">Sommaire</button>
-    <button data-jump="2">CV (Compétences)</button>
-    <button data-jump="2">CV (Expériences)</button>
-    <button data-jump="3">Projets</button>
-  </nav>
+{# Numéro de page (rempli par book.js, affiché en bas à droite) #}
+{% macro folio() %}<span class="folio"></span>{% endmacro %}
+{% macro lien_court(url) %}{{ url.replace('https://', '').replace('http://', '').replace('www.', '').rstrip('/') }}{% endmacro %}
 
   <div class="stage"><div class="scaler"><div class="book" id="book">
-    <!-- Page 0 : Couverture -->
-    <section class="page-slot cover-page">
-      <div class="frame"></div>
-      <div class="orn">✦ ✦ ✦</div>
-      <h1>PORTFOLIO</h1>
-      <div class="name">{{ profil.nom }}</div>
-      <div class="role">{{ profil.metier }}</div>
-      {% if profil.cap %}<div class="cap">{{ profil.cap }}</div>{% endif %}
-      <p class="tag">{{ profil.accroche }}</p>
-      <div class="year">{{ profil.annee }}</div>
+
+    <!-- Couverture : toile verte, dorure -->
+    <section class="page-slot cover" id="couverture">
+      <div class="hinge"></div>
+      <div class="cover-inner">
+        <p class="cover-kicker">Portfolio</p>
+        <h1>Céleste<br>Bulle</h1>
+        <p class="cover-title">{{ profil.titre }}</p>
+        <p class="cover-year">{{ profil.annee }}</p>
+      </div>
     </section>
 
-    <!-- Page 1 : Garde -->
-    <section class="page-slot plain">
-      <div class="big">{{ profil.nom }}</div>
-      <small>{{ profil.metier }}</small>
-      <div class="orn">❦</div>
-      <p>{{ profil.accroche }}</p>
+    <!-- Garde : épigraphe -->
+    <section class="page-slot page epigraph">
+      <blockquote>
+        <p>{{ profil.accroche }}</p>
+        <footer>— C. B.</footer>
+      </blockquote>
     </section>
 
-    <!-- Page 2 : Sommaire -->
-    <section class="page-slot page toc">
-      <div class="kicker">Portfolio · {{ profil.nom }}</div>
-      <h2>Sommaire</h2>
-      <ul>
-        <li data-goto="3">CV — Compétences &amp; Diplômes</li>
-        <li data-goto="4">CV — Expériences professionnelles</li>
-        <li class="section">Projets</li>
+    <!-- Sommaire -->
+    <section class="page-slot page" id="p-sommaire">
+      {{ folio() }}
+      <h2 class="chapter-title">Sommaire</h2>
+      <ol class="toc">
+        <li data-target="#p-profil"><span>Profil</span><i></i><b class="num"></b></li>
+        <li data-target="#p-experience"><span>Expériences</span><i></i><b class="num"></b></li>
+        <li data-target="#p-formation"><span>Formation</span><i></i><b class="num"></b></li>
+        <li data-target="#p-competences"><span>Compétences</span><i></i><b class="num"></b></li>
+        <li data-target="#p-certifs"><span>Certifications &amp; langues</span><i></i><b class="num"></b></li>
+        <li data-target="#p-projet-{{ projets[0].slug }}"><span>Projets</span></li>
         {% for p in projets %}
-          <li class="sub" data-goto="{{ 4 + loop.index }}">{{ "%02d"|format(loop.index) }} · {{ p.titre }}</li>
+        <li class="sub" data-target="#p-projet-{{ p.slug }}"><span>{{ p.titre.split(' — ')[0] }}</span><i></i><b class="num"></b></li>
         {% endfor %}
-      </ul>
+        <li data-target="#p-contact"><span>Contact</span><i></i><b class="num"></b></li>
+      </ol>
     </section>
 
-    <!-- Page 3 : CV 1 (Compétences, Langues, Diplômes) -->
-    <section class="page-slot cv">
-      <aside>
-        <div class="photo">{{ profil.nom[:2]|upper }}</div>
-        <h4>Contact</h4>
-        <p>{{ profil.email }}</p><p>{{ profil.telephone }}</p><p>{{ profil.ville }}</p>
-        <h4>Langues</h4>
-        {% for l in cv.langues %}<p>{{ l }}</p>{% endfor %}
-        <h4>Atouts</h4>
-        <p>{{ cv.interets|join(' · ') }}</p>
-      </aside>
-      <main>
-        <h2>{{ profil.nom }}</h2>
-        <div class="role">{{ profil.metier }}</div>
-        <h3>Compétences &amp; Technologies</h3>
-        {% for cat, items in cv.competences.items() %}
-          <div class="skill-g"><b>{{ cat }}</b>
-            <div class="chips">{% for t in items %}<span class="chip">{{ t }}</span>{% endfor %}</div>
-          </div>
+    <!-- I. Profil -->
+    <section class="page-slot page" id="p-profil">
+      {{ folio() }}
+      <h2 class="chapter-title">Profil</h2>
+      {% if profil.photo %}<img class="photo" src="{{ url_for('static', filename=profil.photo) }}" alt="Photo de {{ profil.nom }}">{% endif %}
+      <p class="statement">{{ profil.devise }}</p>
+      <p class="text dropcap">{{ profil.presentation }}</p>
+    </section>
+
+    <!-- II. Expériences (une seule page) -->
+    <section class="page-slot page" id="p-experience">
+      {{ folio() }}
+      <h2 class="chapter-title">Expériences</h2>
+      {% for groupe, titre in [('info', 'En informatique'), ('engagement', 'Engagements & autres expériences')] %}
+      <p class="label">{{ titre }}</p>
+      <ol class="xp">
+        {% for e in cv.experiences if (e.categorie == 'info') == (groupe == 'info') %}
+        <li>
+          <p class="xp-title">{{ e.poste }}</p>
+          <div class="xp-head"><span class="xp-org">{{ e.entreprise }}, {{ e.lieu }}</span><span class="date">{{ e.periode }}</span></div>
+          <p class="xp-text">{{ e.details }}</p>
+        </li>
         {% endfor %}
-        <h3>Diplômes &amp; VAE</h3>
+      </ol>
+      {% endfor %}
+    </section>
+
+    <!-- III. Formation -->
+    <section class="page-slot page" id="p-formation">
+      {{ folio() }}
+      <h2 class="chapter-title">Formation</h2>
+      <ol class="edu">
         {% for f in cv.formations %}
-          <div class="edu-card"><b>{{ f.diplome }}</b> <span>({{ f.periode }})</span><br><small>{{ f.ecole }}</small></div>
+        <li>
+          <span class="edu-year">{{ f.periode }}</span>
+          <div><p class="edu-title">{{ f.diplome }}</p><p class="edu-school">{{ f.ecole }}</p></div>
+        </li>
         {% endfor %}
-      </main>
+      </ol>
     </section>
 
-    <!-- Page 4 : CV 2 (Expériences) -->
-    <section class="page-slot page cv-exp">
-      <div class="kicker">Curriculum Vitae · Page 2</div>
-      <h2>Expériences professionnelles</h2>
-      <div class="timeline">
-        {% for e in cv.experiences %}
-          <div class="exp-card">
-            <div class="top"><b>{{ e.poste }}</b><span>{{ e.periode }}</span></div>
-            <div class="sub">{{ e.entreprise }} — {{ e.lieu }}</div>
-            <p>{{ e.details }}</p>
-          </div>
+    <!-- IV. Compétences, présentées comme un index -->
+    <section class="page-slot page" id="p-competences">
+      {{ folio() }}
+      <h2 class="chapter-title">Compétences</h2>
+      <div class="index">
+        {% for cat, items in cv.competences.items() %}
+        <div class="index-group">
+          <p class="index-cat">{{ cat }}</p>
+          <ul>{% for t in items %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
         {% endfor %}
       </div>
     </section>
 
-    <!-- Pages 5+ : Projets -->
+    <!-- V. Certifications, langues -->
+    <section class="page-slot page" id="p-certifs">
+      {{ folio() }}
+      <h2 class="chapter-title">Certifications &amp; langues</h2>
+      <ol class="certs">
+        {% for c in cv.certifications %}
+        <li><span class="cert-no">№ {{ loop.index }}</span><div><p class="cert-name">{{ c.nom }}</p>{% if c.detail %}<p class="cert-detail">{{ c.detail }}</p>{% endif %}</div></li>
+        {% endfor %}
+      </ol>
+      <p class="label">Langues</p>
+      <ul class="langs">
+        {% for l in cv.langues %}{% set parts = l.split(' — ') %}<li><span>{{ parts[0] }}</span><i></i><em>{{ parts[1] if parts|length > 1 else '' }}</em></li>{% endfor %}
+      </ul>
+      <p class="label">Qualités</p>
+      <p class="text">{{ cv.qualites|join(', ') }}.</p>
+      <p class="label">Centres d'intérêt</p>
+      <p class="text">{{ cv.interets|join(', ') }}.</p>
+    </section>
+
+
+    <!-- Une page par projet -->
     {% for p in projets %}
-    <section class="page-slot page project">
-      <div class="kicker">Projet {{ "%02d"|format(loop.index) }}</div>
-      <h2>{{ p.titre }}</h2>
-      {% if p.image %}<img class="shot-img" src="{{ p.image }}" alt="{{ p.titre }}">{% endif %}
-      <p class="resume">{{ p.resume }}</p>
-      {% if p.html_custom %}{{ p.html_custom|safe }}{% endif %}
-      <div class="chips">{% for t in p.technos %}<span class="chip">{{ t }}</span>{% endfor %}</div>
-      <div class="links">
-        <a class="btn" href="{{ p.lien }}" target="_blank">Voir le projet ↗</a>
-        {% if p.code %}<a class="btn ghost" href="{{ p.code }}" target="_blank">Code source</a>{% endif %}
-      </div>
+    <section class="page-slot page project" id="p-projet-{{ p.slug }}">
+      {{ folio() }}
+      <span class="big-no" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+      <p class="meta">{% for a in p.axe %}{{ axes[a] }}{% if not loop.last %} / {% endif %}{% endfor %}</p>
+      <h2 class="project-title">{{ p.titre.split(' — ')[0] }}</h2>
+      {% if ' — ' in p.titre %}<p class="project-sub">{{ p.titre.split(' — ', 1)[1] }}</p>{% endif %}
+      {% if p.image %}
+      <figure class="plate">
+        <img src="{{ url_for('static', filename=p.image) }}" alt="Capture d'écran — {{ p.titre }}">
+        <figcaption><b>Fig. {{ loop.index }}.</b> {{ p.titre.split(' — ')[0] }}, interface de l'application.</figcaption>
+      </figure>
+      {% endif %}
+      <p class="text">{{ p.resume }}</p>
+      <p class="stack"><span>Technologies</span>{{ p.technos|join(' / ') }}</p>
+      {% if p.lien or p.code %}
+      <ul class="links">
+        {% if p.lien %}<li><a href="{{ p.lien }}" target="_blank" rel="noopener">→ {{ lien_court(p.lien) }}</a></li>{% endif %}
+        {% if p.code %}<li><a href="{{ p.code }}" target="_blank" rel="noopener">→ {{ lien_court(p.code) }}</a></li>{% endif %}
+      </ul>
+      {% endif %}
     </section>
     {% endfor %}
 
-    <!-- Dos -->
-    <section class="page-slot backcover">
-      <h3>Merci de votre lecture</h3>
-      <p>{{ profil.nom }} · {{ profil.email }}</p>
+    <!-- Contact -->
+    <section class="page-slot page contact" id="p-contact">
+      {{ folio() }}
+      <h2 class="chapter-title">Contact</h2>
+      <dl class="facts facts-contact">
+        <dt>E-mail</dt><dd><a href="mailto:{{ profil.email }}">{{ profil.email }}</a></dd>
+        <dt>Téléphone</dt><dd><a href="tel:{{ profil.telephone|replace(' ', '') }}">{{ profil.telephone }}</a></dd>
+        {% if profil.linkedin %}<dt>LinkedIn</dt><dd><a href="https://{{ profil.linkedin }}" target="_blank" rel="noopener">{{ profil.linkedin }}</a></dd>{% endif %}
+        {% if profil.github %}<dt>GitHub</dt><dd><a href="https://{{ profil.github }}" target="_blank" rel="noopener">{{ profil.github }}</a></dd>{% endif %}
+        <dt>Lieu</dt><dd>{{ profil.ville }}</dd>
+      </dl>
     </section>
+
+    <!-- Quatrième de couverture -->
+    <section class="page-slot cover backcover" id="quatrieme">
+      <div class="hinge"></div>
+      <div class="cover-inner">
+        <div class="back-blurb">{% for para in profil.quatrieme %}<p>{{ para }}</p>{% endfor %}</div>
+        <p class="back-contact">{{ profil.email }}<br>{{ profil.telephone }}</p>
+        <div class="back-foot"><p class="back-price">{{ profil.prix }}</p><div class="barcode" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
   </div></div></div>
 
   <div class="controls">
-    <button id="prev">‹</button>
+    <button type="button" id="prev" aria-label="Page précédente">←</button>
     <span id="ind">Couverture</span>
-    <button id="next">›</button>
+    <button type="button" id="next" aria-label="Page suivante">→</button>
   </div>
   <script src="{{ url_for('static', filename='book.js') }}"></script>
 </body>

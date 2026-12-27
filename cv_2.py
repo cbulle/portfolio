@@ -1,38 +1,44 @@
+# categorie : "info" (expérience en informatique) ou "engagement" (expériences complémentaires)
 experiences = [
     {
-        "periode": "Depuis Avr 2026",
-        "poste": "Stage & Alternante développeuse web & Odoo ERP",
+        "categorie": "info",
+        "periode": "Depuis avr. 2026",
+        "poste": "Développeuse web & Odoo ERP — stage puis alternance",
         "entreprise": "Okteo",
-        "lieu": "Ceyzériat / Ain",
+        "lieu": "Ceyzériat (01)",
         "details": "Développement de modules personnalisés Odoo, structuration des données et "
                    "droits d'accès, analyses de migration et accompagnement fonctionnel.",
     },
     {
-        "periode": "2026 — Auj.",
-        "poste": "Maître-nageuse sauveteuse (BNSSA) & Bénévole",
-        "entreprise": "CN Bourg-en-Bresse · Aquafolies · La Plaine Tonique",
+        "categorie": "info",
+        "periode": "2025",
+        "poste": "Mise en service d'une flotte mobile (200 smartphones)",
+        "entreprise": "Sauvegarde 01",
         "lieu": "Ain (01)",
-        "details": "Enseignement de la natation (enfants et adultes), surveillance aquatique et plage, "
-                   "bénévolat en club (4 jours d'organisation aux Championnats de France Masters) "
-                   "et médaille d'or de la Ligue AURA.",
+        "details": "Configuration et mise à jour de 200 smartphones Xiaomi via Microsoft Intune "
+                   "en équipe sur une semaine, initiation à la cybersécurité et à la gestion de parc.",
     },
     {
+        "categorie": "engagement",
         "periode": "Depuis 2024",
-        "poste": "Sapeur-pompier volontaire & Ambassadrice mixité",
+        "poste": "Sapeur-pompier volontaire & ambassadrice mixité",
         "entreprise": "SDIS 01",
         "lieu": "Ain (01)",
         "details": "Interventions en situation d'urgence, travail d'équipe sous contrainte, "
                    "respect des protocoles de sécurité, actions de mixité et création d'outils numériques.",
     },
     {
-        "periode": "2025",
-        "poste": "Mise en service flotte mobile (200 smartphones)",
-        "entreprise": "Sauvegarde 01",
+        "categorie": "engagement",
+        "periode": "2026 — auj.",
+        "poste": "Surveillante-sauveteuse aquatique (BNSSA) & encadrante natation",
+        "entreprise": "CN Bourg-en-Bresse · Aquafolies · La Plaine Tonique",
         "lieu": "Ain (01)",
-        "details": "Configuration et mise à jour de 200 smartphones Xiaomi via Microsoft Intune "
-                   "en équipe sur une semaine, initiation cybersécurité et gestion de parc.",
+        "details": "Surveillance aquatique en piscine et en plage, cours de natation (enfants et adultes), "
+                   "bénévolat en club (4 jours d'organisation aux Championnats de France Masters) "
+                   "et médaille d'or de la Ligue AURA.",
     },
     {
+        "categorie": "engagement",
         "periode": "2021 — 2026",
         "poste": "Vendeuse en boulangerie",
         "entreprise": "Commerce de proximité",
@@ -44,19 +50,14 @@ experiences = [
 
 formations = [
     {
+        "periode": "2023 — en cours",
+        "diplome": "BUT Informatique — 3e année",
+        "ecole": "IUT Lyon 1 — site de Bourg-en-Bresse",
+    },
+    {
         "periode": "En cours (2026)",
-        "diplome": "VAE BUT Techniques de Commercialisation (BUT TC)",
-        "ecole": "Validation des acquis de l'expérience — Relation client, offre & terrain",
-    },
-    {
-        "periode": "2023 — 2026+",
-        "diplome": "BUT Informatique (3e année) — Cap Master (MIAGE ou Bio-informatique)",
-        "ecole": "IUT Lyon 1 — Site de Bourg-en-Bresse",
-    },
-    {
-        "periode": "2024",
-        "diplome": "Certification RGPD",
-        "ecole": "CNIL",
+        "diplome": "VAE BUT Techniques de Commercialisation",
+        "ecole": "Validation des acquis de l'expérience — relation client, offre & terrain",
     },
     {
         "periode": "2023",
@@ -65,7 +66,7 @@ formations = [
     },
     {
         "periode": "2022",
-        "diplome": "Baccalauréat Général (Maths, Physique-Chimie, SVT) — Mention Euro Allemand",
+        "diplome": "Baccalauréat général (Maths, Physique-Chimie, SVT) — mention Euro allemand",
         "ecole": "Lycée",
     },
 ]

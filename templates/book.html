@@ -75,6 +75,7 @@
           <p class="xp-title">{{ e.poste }}</p>
           <div class="xp-head"><span class="xp-org">{{ e.entreprise }}, {{ e.lieu }}</span><span class="date">{{ e.periode }}</span></div>
           <p class="xp-text">{{ e.details }}</p>
+          {% if e.technos %}<p class="xp-stack"><span>Langages :</span> {{ e.technos|join(' / ') }}</p>{% endif %}
         </li>
         {% endfor %}
       </ol>

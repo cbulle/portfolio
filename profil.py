@@ -1,12 +1,11 @@
 nom = "Céleste Bulle"
-titre = "Développeuse logicielle"
-annee = "2026"
+titre = "Développeuse"
 
 devise = "Du module ERP à l'exploration de données du vivant : des outils concrets, utiles et fiables."
 
 accroche = (
     "Concevoir des outils concrets, fiables et humains — "
-    "entre ingénierie logicielle, systèmes d'information, sciences du vivant et terrain."
+    "entre logicielle, systèmes d'information, sciences du vivant et terrain."
 )
 presentation = (
     "Étudiante en 3e année de BUT Informatique et développeuse Odoo en alternance chez Okteo, "
@@ -29,7 +28,7 @@ photo = ""  # ex : "images/moi.jpg" (chemin dans static/)
 
 email = "celestebulle@gmail.com"
 telephone = "07 63 09 19 80"
-ville = "Bourg-en-Bresse / Ceyzériat / Lyon"
+ville = "Ain (01) / Rhône (69) / Jura (39)"
 site = ""
 github = "github.com/cbulle"
 linkedin = "linkedin.com/in/celeste-bulle"

@@ -8,6 +8,7 @@ experiences = [
         "lieu": "Ceyzériat (01)",
         "details": "Développement de modules personnalisés Odoo, structuration des données et "
                    "droits d'accès, analyses de migration et accompagnement fonctionnel.",
+        "technos": ["Python", "JavaScript", "SCSS", "XML"],
     },
     {
         "categorie": "info",
@@ -21,11 +22,12 @@ experiences = [
     {
         "categorie": "engagement",
         "periode": "Depuis 2024",
-        "poste": "Sapeur-pompier volontaire & ambassadrice mixité",
+        "poste": "Sapeur-pompier volontaire",
         "entreprise": "SDIS 01",
         "lieu": "Ain (01)",
         "details": "Interventions en situation d'urgence, travail d'équipe sous contrainte, "
-                   "respect des protocoles de sécurité, actions de mixité et création d'outils numériques.",
+                   "respect des protocoles de sécurité, actions de mixité et création d'outils numériques "
+                   "et accompagnement numérique, également ambassadrice mixité.",
     },
     {
         "categorie": "engagement",
@@ -61,12 +63,12 @@ formations = [
     },
     {
         "periode": "2023",
-        "diplome": "L.AS PCSI (1re année)",
+        "diplome": "LAS PCSI (1re année)",
         "ecole": "Université Claude Bernard Lyon 1",
     },
     {
         "periode": "2022",
         "diplome": "Baccalauréat général (Maths, Physique-Chimie, SVT) — mention Euro allemand",
-        "ecole": "Lycée",
+        "ecole": "Lycée Edgar Quinet — Bourg-en-Bresse",
     },
 ]
